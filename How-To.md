@@ -1,6 +1,7 @@
 This is a short introduction about how to use this project (as of 05/16/2015).
 
 Firstly, let's take a look at what standard Hibernate Search annotated entities would look like:
+
 First our Game Entity:
 
 	@Indexed
