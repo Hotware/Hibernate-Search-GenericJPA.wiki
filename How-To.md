@@ -264,7 +264,7 @@ The only thing that is needed to get this whole thing to work are the Updates cl
 	 
 	}
 
-
+.
 	@Entity
 	@Table(name = "VendorUpdates")
 	@Updates(tableName = "VendorUpdates", originalTableName = "Vendor")
@@ -307,8 +307,7 @@ The only thing that is needed to get this whole thing to work are the Updates cl
 	 
 	}
 
-
-
+.
 	@Entity
 	@Table(name = "Game_VendorUpdates")
 	@Updates(tableName = "Game_VendorUpdates", originalTableName = "Game_Vendor")
