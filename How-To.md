@@ -118,17 +118,17 @@ At the moment we configure our Hibernate Search instance by subclassing JPASearc
 
 Note that this is an example for a SearchFactory in a Java EE application:
 
-	//make sure this is constructed at Container startup
+		//make sure this is constructed at Container startup
 	@Singleton
 	@Startup
-	public class EJBSearchFactory extends JPASearchFactory {
-	 
+	public class EJBSearchFactory extends SQLJPASearchFactory {
+
 		@Resource
 		private ManagedScheduledExecutorService exec;
-	 
+
 		@PersistenceUnit
 		private EntityManagerFactory emf;
-	 
+
 		/**
 		 * since we can not hook into the JPA lifecycle for now
 		 * we have to make sure the SearchFactory is started.
@@ -140,7 +140,7 @@ Note that this is an example for a SearchFactory in a Java EE application:
 			//register this SearchFactory in Search
 			Search.setup( this );
 		}
-	 
+
 		/**
 		 * since we can not hook into the JPA lifecycle for now
 		 * we have to make sure the SearchFactory is stopped as well.
@@ -150,74 +150,79 @@ Note that this is an example for a SearchFactory in a Java EE application:
 		public void shutdown() {
 			super.shutdown();
 		}
-	 
+
 		@Override
 		public void updateEvent(List<UpdateInfo> arg0) {
 			//callback, only useful for custom update event processing
 		}
-	 
+
 		@Override
 		protected int getBatchSizeForUpdates() {
 			//how many update-information entities should be polled from
 			//the database at once
 			return 2;
 		}
-	 
+
 		@Override
 		protected String getConfigFile() {
 			//Hibernate Search Engine properties are configured in this file
 			return "/hsearch.properties";
 		}
-	 
+
 		@Override
 		protected long getDelay() {
 			//the delay between update polling
 			return 500;
 		}
-	 
+
 		@Override
 		protected TimeUnit getDelayUnit() {
 			//the timeunit for the delay
 			return TimeUnit.MILLISECONDS;
 		}
-	 
+
 		@Override
 		protected EntityManagerFactory getEmf() {
 			//-> the EMF used in this application
 			return this.emf;
 		}
-	 
+
 		@Override
 		protected List<Class<?>> getIndexRootTypes() {
 			//the Root types
 			return Arrays.asList( Game.class );
 		}
-	 
+
 		@Override
 		protected TriggerSQLStringSource getTriggerSQLStringSource() {
 			//the trigger source to be used to create the updates triggers
 			//in the database (will not be discussed in this blogpost)
 			return new MySQLTriggerSQLStringSource();
 		}
-	 
+
 		@Override
 		protected List<Class<?>> getUpdateClasses() {
 			//the updates classes (-> later in this post)
 			return Arrays.asList( GameUpdates.class, VendorUpdates.class, GameVendorUpdates.class );
 		}
-	 
+
 		@Override
 		protected boolean isUseJTATransaction() {
 			return true;
 		}
-	 
+
 		@Override
 		protected ScheduledExecutorService getExecutorServiceForUpdater() {
 			//this is needed to have a transaction environemtn for the updater thread
 			//for a JTA transaction this must be a ManagedScheduledExecutorService
 			return this.exec;
 		}
-	 
+		
+		@Override
+		protected Connection getConnectionForSetup(EntityManager em) {
+			return em.unwrap(Connection.class);
+		}
+
 	}
 
 The only thing that is needed to get this whole thing to work are the Updates classes. As of now the user has to create these on his own. This will hopefully not be a requirement in the future, anymore.
