@@ -2,17 +2,15 @@ This is a short introduction about how to use this project (as of 06/12/2015).
 
 To get everything to work, you will need these dependencies in your pom.xml
 
-		<dependency>
-			<groupId>org.hibernate</groupId>
-			<artifactId>hibernate-search-jpa</artifactId>
-			<version>${project.version}</version>
-		</dependency>
+	<dependency>
+		<groupId>org.hibernate</groupId>
+		<artifactId>hibernate-search-jpa</artifactId>
+	</dependency>
 
-		<dependency>
-			<groupId>org.hibernate</groupId>
-			<artifactId>hibernate-search-ejb</artifactId>
-			<version>${project.version}</version>
-		</dependency>
+	<dependency>
+		<groupId>org.hibernate</groupId>
+		<artifactId>hibernate-search-ejb</artifactId>
+	</dependency>
 
 Firstly, let's take a look at what standard Hibernate Search annotated entities would look like:
 
