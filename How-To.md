@@ -13,7 +13,8 @@ To get everything to work, you will need these dependencies in your pom.xml
 		<artifactId>hibernate-search-ejb</artifactId>
 	</dependency>
 
-	<!-- This is only needed in a Java EE environment with OpenEJB/TomEE instead of the above -->
+	<!-- This is only needed in a Java EE environment with
+		OpenEJB/TomEE instead of the above -->
 	<dependency>
 		<groupId>org.hibernate</groupId>
 		<artifactId>hibernate-search-ejb-openejb</artifactId>
