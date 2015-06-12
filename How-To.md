@@ -291,6 +291,10 @@ If you are in an EE / EJB environment, additionally to the dependencies you only
 	org.hibernate.search.genericjpa.searchfactory.useUserTransactions=true
 	org.hibernate.search.genericjpa.searchfactory.name=default
 
+Current Limitations of the current Java EE module are:
+
+- only one EntityManagerFactory is allowed. if you need more, please handle them yourself in a @Singleton & @Startup Bean.
+
 ## Java SE environment
 
 	//this is just the process of starting the app up
