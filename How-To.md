@@ -1,6 +1,6 @@
 This is a short introduction about how to use this project (as of 06/12/2015).
 
-To get everything to work, you will need these dependencies in your pom.xml
+To get everything to work, you will need these dependencies in your pom.xml in addition to your persistence dependencies.
 
 	<dependency>
 		<groupId>org.hibernate</groupId>
