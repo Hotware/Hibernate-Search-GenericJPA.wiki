@@ -305,6 +305,8 @@ If you are in an EE / EJB environment, additionally to the dependencies you only
 	//in Java SE the user has to close this!
 	searchFactory.close();
 
+#Usage "samples"
+
 For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
 
 	FullTextEntityManager fem = Search.getFullTextEntityManager( this.em );
