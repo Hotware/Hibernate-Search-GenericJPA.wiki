@@ -20,7 +20,7 @@ To get everything to work, you will need these dependencies in your pom.xml in a
 		<artifactId>hibernate-search-ejb-openejb</artifactId>
 	</dependency>
 
-Firstly, let's take a look at what standard Hibernate Search annotated entities would look like:
+Now, let's take a look at what standard Hibernate Search annotated entities would look like:
 
 First our Game Entity:
 
@@ -270,7 +270,9 @@ Next come the Updates classes. As of now the user has to create these on his own
 	 
 	}
 
-Note that the user not only has to create a table for each Entity, but also one for each mapping table as well. For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
+Note that the user not only has to create a table for each Entity, but also one for each mapping table as well. 
+
+For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
 
 	FullTextEntityManager fem = Search.getFullTextEntityManager( this.em );
 	fem.beginSearchTransaction();
