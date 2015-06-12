@@ -284,10 +284,17 @@ Note that the user not only has to create a table for each Entity, but also one 
 
 ## Java SE environment
 
+	//this is just the process of starting the app up
 	Properties properties = new Properties();
-		properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.triggerSource", MySQLTriggerSQLStringSource.class.getName() );
-		properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.type", "sql");
-		this.searchFactory = Setup.createUnmanagedSearchFactory( emf, properties, null );
+	properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.triggerSource", MySQLTriggerSQLStringSource.class.getName() );
+	properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.type", "sql");
+	
+	//for normal usage this class is useless, this step is just needed to register
+	//a Hibernate Search GenericJPA instance in system
+	JPASearchFactory searchFactory = Setup.createUnmanagedSearchFactory( emf, properties, null );
+	
+	//in Java SE the user has to close this!
+	searchFactory.close();
 
 For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
 
