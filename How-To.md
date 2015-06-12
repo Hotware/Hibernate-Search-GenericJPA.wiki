@@ -282,6 +282,14 @@ Note that the user not only has to create a table for each Entity, but also one 
 
 ## Java EE / EJB environment
 
+If you are in an EE / EJB environment, additionally to the dependencies you only need a /META-INF/hsearch.properties file containing this:
+
+	org.hibernate.search.genericjpa.searchfactory.triggerSource=org.hibernate.search.genericjpa.db.events.MySQLTriggerSQLStringSource
+	org.hibernate.search.genericjpa.searchfactory.type=sql
+	org.hibernate.search.genericjpa.searchfactory.batchSizeForUpdates=2
+	org.hibernate.search.genericjpa.searchfactory.updateDelay=100
+	org.hibernate.search.genericjpa.searchfactory.useUserTransactions=true
+
 ## Java SE environment
 
 	//this is just the process of starting the app up
