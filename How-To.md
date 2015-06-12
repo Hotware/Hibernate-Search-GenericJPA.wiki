@@ -20,6 +20,8 @@ To get everything to work, you will need these dependencies in your pom.xml in a
 		<artifactId>hibernate-search-ejb-openejb</artifactId>
 	</dependency>
 
+# Our Entities
+
 Now, let's take a look at what standard Hibernate Search annotated entities would look like:
 
 First our Game Entity:
@@ -133,6 +135,8 @@ To get this to work properly in the current state of my Generic JPA version an a
 	}
 
 This is a requirement when working with the general JPA specification as some implementors create subclasses for each Entity and Hibernate-Search needs to know which class in the hierarchy was the original one that was supposed to be in the Index.
+
+# Updates classes
 
 Next come the Updates classes. As of now the user has to create these on his own. These are needed so that the index is updated when the database changes. If you want to index everything manually these, are not needed.
 
@@ -270,7 +274,9 @@ Next come the Updates classes. As of now the user has to create these on his own
 	 
 	}
 
-Note that the user not only has to create a table for each Entity, but also one for each mapping table as well. 
+Note that the user not only has to create a table for each Entity, but also one for each mapping table as well.
+
+# Further setup in an EJB environment:
 
 For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
 
