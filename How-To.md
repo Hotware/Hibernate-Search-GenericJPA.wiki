@@ -278,7 +278,16 @@ Next come the Updates classes. As of now the user has to create these on his own
 
 Note that the user not only has to create a table for each Entity, but also one for each mapping table as well.
 
-# Further setup in an EJB environment:
+# Further setup:
+
+## Java EE / EJB environment
+
+## Java SE environment
+
+	Properties properties = new Properties();
+		properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.triggerSource", MySQLTriggerSQLStringSource.class.getName() );
+		properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.type", "sql");
+		this.searchFactory = Setup.createUnmanagedSearchFactory( emf, properties, null );
 
 For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
 
