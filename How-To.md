@@ -289,6 +289,7 @@ If you are in an EE / EJB environment, additionally to the dependencies you only
 	org.hibernate.search.genericjpa.searchfactory.batchSizeForUpdates=2
 	org.hibernate.search.genericjpa.searchfactory.updateDelay=100
 	org.hibernate.search.genericjpa.searchfactory.useUserTransactions=true
+	org.hibernate.search.genericjpa.searchfactory.name=default
 
 ## Java SE environment
 
