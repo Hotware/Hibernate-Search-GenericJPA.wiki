@@ -314,13 +314,10 @@ Current Limitations of the current Java EE module are:
 
 #Usage "samples"
 
-For an existing database the user will have to index a manually for now (However: All data that is persisted AFTER the setup was done will be updated automatically):
+All previously existing data can be indexed by a MassIndexer just like in Hibernate Search
 
 	FullTextEntityManager fem = Search.getFullTextEntityManager( this.em );
-	fem.beginSearchTransaction();
-	Game newGame = new Game( "Legend of Zelda" );
-	fem.index( newGame );
-	fem.commitSearchTransaction();
+	fem.createIndexer(Game.class).startAndWait();
 
 Now that we have set all this up correctly, we can search just like with normal Hibernate Search ORM:
 
