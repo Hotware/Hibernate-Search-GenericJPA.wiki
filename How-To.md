@@ -294,6 +294,11 @@ For *.useJTATransactions=true the JTA transaction manager (by default) is looked
     #GlassFish
     org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:appserver/TransactionManager
 
+Now you can inject the SearchFactoryController:
+
+	@Inject
+	private JPASearchFactoryController searchFactoryController;
+
 Current Limitations of the current Java EE module are:
 
 - only one EntityManagerFactory is allowed. if you need more, please handle them yourself in a @Singleton & @Startup Bean.
@@ -307,20 +312,20 @@ Current Limitations of the current Java EE module are:
 	
 	//for normal usage this class is useless, this step is just needed to register
 	//a Hibernate Search GenericJPA instance in system
-	JPASearchFactory searchFactory = Setup.createUnmanagedSearchFactory( emf, properties, null );
+	JPASearchFactoryController searchFactoryController = Setup.createUnmanagedSearchFactory( emf, properties );
 	
 	//in Java SE the user has to close this!
-	searchFactory.close();
+	searchFactoryController.close();
 
 #Usage "samples"
 
 All previously existing data can be indexed by a MassIndexer just like in Hibernate Search
 
-	FullTextEntityManager fem = Search.getFullTextEntityManager( this.em );
+	FullTextEntityManager fem = getFullTextEntityManager( this.em );
 	fem.createIndexer(Game.class).startAndWait();
 
 Now that we have set all this up correctly, we can search just like with normal Hibernate Search ORM:
 
-	FullTextEntityManager fem = Search.getFullTextEntityManager( this.em );
+	FullTextEntityManager fem = searchFactoryController.getFullTextEntityManager( this.em );
 	FullTextQuery fullTextQuery = fem.createFullTextQuery( new TermQuery( new Term( "title", "Legend of Zelda" ) ), Game.class );
 	List<Game> result = fullTextQuery.getResultList();
