@@ -15,13 +15,6 @@ To get everything to work, you will need these dependencies in your pom.xml in a
 		<artifactId>hibernate-search-ejb</artifactId>
 	</dependency>
 
-	<!-- This is only needed in a Java EE environment with
-		OpenEJB/TomEE instead of the above -->
-	<dependency>
-		<groupId>org.hibernate</groupId>
-		<artifactId>hibernate-search-ejb-openejb</artifactId>
-	</dependency>
-
 # Our Entities
 
 Now, let's take a look at what standard Hibernate Search annotated entities would look like:
@@ -288,8 +281,18 @@ If you are in an EE / EJB environment, additionally to the dependencies you only
 	org.hibernate.search.genericjpa.searchfactory.type=sql
 	org.hibernate.search.genericjpa.searchfactory.batchSizeForUpdates=2
 	org.hibernate.search.genericjpa.searchfactory.updateDelay=100
-	org.hibernate.search.genericjpa.searchfactory.useUserTransactions=true
+        #default is false
+	org.hibernate.search.genericjpa.searchfactory.useJTATransactions=false
 	org.hibernate.search.genericjpa.searchfactory.name=default
+
+For *.useJTATransactions=true the JTA transaction manager (by default) is looked up via JNDI.
+
+        #Wildfly
+        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:jboss/TransactionManager
+        #TomEE
+        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:comp/TransactionManager
+        #GlassFish
+        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:appserver/TransactionManager
 
 Current Limitations of the current Java EE module are:
 
