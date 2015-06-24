@@ -287,12 +287,12 @@ If you are in an EE / EJB environment, additionally to the dependencies you only
 
 For *.useJTATransactions=true the JTA transaction manager (by default) is looked up via JNDI.
 
-        #Wildfly
-        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:jboss/TransactionManager
-        #TomEE
-        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:comp/TransactionManager
-        #GlassFish
-        org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:appserver/TransactionManager
+    #Wildfly
+    org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:jboss/TransactionManager
+    #TomEE
+    org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:comp/TransactionManager
+    #GlassFish
+    org.hibernate.serach.genericjpa.searchfactory.transactionManagerProvider.jndi=java:appserver/TransactionManager
 
 Current Limitations of the current Java EE module are:
 
