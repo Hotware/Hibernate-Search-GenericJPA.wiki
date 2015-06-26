@@ -310,8 +310,6 @@ Current Limitations of the current Java EE module are:
 	properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.triggerSource", MySQLTriggerSQLStringSource.class.getName() );
 	properties.setProperty( "org.hibernate.search.genericjpa.searchfactory.type", "sql");
 	
-	//for normal usage this class is useless, this step is just needed to register
-	//a Hibernate Search GenericJPA instance in system
 	JPASearchFactoryController searchFactoryController = Setup.createUnmanagedSearchFactory( emf, properties );
 	
 	//in Java SE the user has to close this!
