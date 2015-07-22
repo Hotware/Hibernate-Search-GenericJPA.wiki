@@ -1,4 +1,4 @@
-This is a short introduction about how to use this project (as of 06/12/2015).
+This is a short introduction about how to use this project (as of 06/12/2015) (a lot changed since then).
 
 # Dependencies
 
