@@ -1,5 +1,6 @@
 This is a short introduction about how to use this project (as of 06/12/2015) (a lot changed since then).
 
+~~
 # Dependencies
 
 To get everything to work, you will need these dependencies in your pom.xml in addition to your persistence dependencies.
@@ -327,3 +328,4 @@ Now that we have set all this up correctly, we can search just like with normal 
 	FullTextEntityManager fem = searchFactoryController.getFullTextEntityManager( this.em );
 	FullTextQuery fullTextQuery = fem.createFullTextQuery( new TermQuery( new Term( "title", "Legend of Zelda" ) ), Game.class );
 	List<Game> result = fullTextQuery.getResultList();
+~~
